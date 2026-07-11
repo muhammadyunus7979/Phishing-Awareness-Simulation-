@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Can You Spot the Phish?</h1>
+    <p>
+        This tool walks you through {{ scenario_count }} simulated phishing emails
+        modeled on real-world social engineering tactics. For each one, identify
+        the red flags before seeing the explanation.
+    </p>
+    <p class="disclaimer">
+        ⚠️ These are fabricated examples for training purposes only. No real emails
+        are sent, and every "link" here is a static label, not a working URL.
+    </p>
+    <a class="btn" href="{{ url_for('simulate') }}">Start Simulation</a>
+</div>
+{% endblock %}

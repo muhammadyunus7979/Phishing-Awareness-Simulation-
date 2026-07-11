@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Your Awareness Score</h1>
+    <p class="score">{{ score }} / {{ total }} red flags identified</p>
+    <p class="percentage">{{ percentage }}%</p>
+
+    {% if percentage >= 80 %}
+        <p>Excellent! You're spotting most of the classic social engineering tactics.</p>
+    {% elif percentage >= 50 %}
+        <p>Good start — review the tips page to sharpen your eye for the ones you missed.</p>
+    {% else %}
+        <p>Phishing emails are getting more convincing. Check out the tips page before your next email check.</p>
+    {% endif %}
+
+    <div class="results-actions">
+        <a class="btn" href="{{ url_for('tips') }}">View Phishing Tips</a>
+        <a class="btn secondary" href="{{ url_for('index') }}">Try Again</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="progress">Email {{ index }} of {{ total }}</div>
+
+<div class="email-client">
+    <div class="email-header">
+        <div><strong>From:</strong> {{ scenario.sender_name }} &lt;{{ scenario.sender_email }}&gt;</div>
+        <div><strong>Subject:</strong> {{ scenario.subject }}</div>
+    </div>
+    <div class="email-body">
+        {% for line in scenario.body.split('\n') %}
+            <p>{{ line if line else '&nbsp;' | safe }}</p>
+        {% endfor %}
+        {% if scenario.link_display %}
+        <p class="fake-link" title="This is a static demo, not a real link">{{ scenario.link_display }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<form method="POST" action="{{ url_for('submit') }}" class="flag-form">
+    <h3>Which of these do you think are red flags in this email? (select all that apply)</h3>
+    <label class="flag-option"><input type="checkbox" name="flags" value="sender_domain"> The sender's email domain looks suspicious or spoofed</label>
+    <label class="flag-option"><input type="checkbox" name="flags" value="urgency"> The message creates urgency or a tight deadline</label>
+    <label class="flag-option"><input type="checkbox" name="flags" value="generic_greeting"> It uses a generic greeting instead of your name</label>
+    <label class="flag-option"><input type="checkbox" name="flags" value="mismatched_link"> The displayed link doesn't match where it actually goes</label>
+    <label class="flag-option"><input type="checkbox" name="flags" value="secrecy"> It asks you to keep the request secret</label>
+    <label class="flag-option"><input type="checkbox" name="flags" value="unusual_request"> It makes an unusual request that bypasses normal process</label>
+    <label class="flag-option"><input type="checkbox" name="flags" value="small_payment"> It asks for a small, easy-to-approve payment</label>
+    <button type="submit" class="btn">Submit Answer</button>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Here's what was actually going on:</h2>
+
+<div class="results-summary">
+    <p>✅ Correctly identified: {{ correct_selected|length }}</p>
+    <p>❌ Missed red flags: {{ missed|length }}</p>
+    <p>⚠️ Incorrectly flagged: {{ incorrect_selected|length }}</p>
+</div>
+
+<div class="flag-breakdown">
+    {% for rf in scenario.red_flags %}
+    <div class="flag-card {% if rf.flag in correct_selected %}caught{% elif rf.flag in missed %}missed{% endif %}">
+        <p><strong>{{ rf.text }}</strong></p>
+        <p class="technique">Technique: {{ rf.technique }}</p>
+        <p class="status">
+            {% if rf.flag in correct_selected %}
+                You caught this one ✅
+            {% else %}
+                You missed this one ❌
+            {% endif %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+{% if is_last %}
+    <a class="btn" href="{{ url_for('results') }}">See Final Results</a>
+{% else %}
+    <a class="btn" href="{{ url_for('simulate') }}">Next Email</a>
+{% endif %}
+{% endblock %}
